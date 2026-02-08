@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine 💖</title>
+
+<style>
+body{
+  margin:0;
+  font-family: Arial, sans-serif;
+  text-align:center;
+  background:#f6f0f3;
+  overflow:hidden;
+}
+
+/* FLOATING HEARTS */
+.heart{
+  position:absolute;
+  font-size:20px;
+  animation: float 6s linear infinite;
+  opacity:0.7;
+}
+
+@keyframes float{
+  0%{
+    transform: translateY(100vh);
+    opacity:0;
+  }
+  30%{
+    opacity:1;
+  }
+  100%{
+    transform: translateY(-10vh);
+    opacity:0;
+  }
+}
+
+/* TEDDY */
+.teddy{
+  font-size:120px;
+  margin-top:40px;
+  position:relative;
+}
+
+.teddy-heart{
+  position:absolute;
+  right:-20px;
+  top:30px;
+  font-size:35px;
+}
+
+/* QUESTION */
+h1{
+  font-size:50px;
+  margin-top:20px;
+}
+
+.buttons{
+  margin-top:40px;
+  position:relative;
+  height:200px;
+}
+
+button{
+  font-size:22px;
+  padding:12px 30px;
+  border:none;
+  border-radius:30px;
+  cursor:pointer;
+  margin:10px;
+}
+
+#yes{
+  background:#ff4d6d;
+  color:white;
+}
+
+#no{
+  background:#444;
+  color:white;
+  position:absolute;
+}
+
+/* END SCREEN */
+.end{
+  display:none;
+  margin-top:60px;
+}
+
+.ring{
+  font-size:80px;
+}
+
+.end h2{
+  font-size:36px;
+}
+
+.end p{
+  font-size:20px;
+  margin-top:10px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Floating Hearts -->
+<script>
+for(let i=0; i<15; i++){
+  let heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "💖";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (4 + Math.random()*4) + "s";
+  heart.style.fontSize = (15 + Math.random()*25) + "px";
+  document.body.appendChild(heart);
+}
+</script>
+
+<div class="teddy">
+  🧸
+  <div class="teddy-heart">❤️</div>
+</div>
+
+<h1>Rusul will you be my valentine?</h1>
+
+<div class="buttons">
+  <button id="yes">Yes 💕</button>
+  <button id="no">No</button>
+</div>
+
+<div class="end" id="end">
+  <div class="ring">💍</div>
+  <h2>Best decision ever.</h2>
+  <p>I choose you. Every time. 💞</p>
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const end = document.getElementById("end");
+const buttons = document.querySelector(".buttons");
+
+noBtn.addEventListener("mouseover", () => {
+  const x = Math.random() * (buttons.clientWidth - 100);
+  const y = Math.random() * (buttons.clientHeight - 50);
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+});
+
+yesBtn.addEventListener("click", () => {
+  document.querySelector("h1").style.display = "none";
+  buttons.style.display = "none";
+  end.style.display = "block";
+});
+</script>
+
+</body>
+</html>
